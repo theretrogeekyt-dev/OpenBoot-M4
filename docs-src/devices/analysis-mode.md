@@ -17,9 +17,9 @@ porting checklist. It is not evidence that any block works.
 |---|---|
 | Analyzer (`openboot/src/devanalyze.c`, `devcomp.c`) | Written, with host tests. Pure code: it reads the bytes it is given, with no memory-mapped I/O. |
 | Host command-line tool `devanalyze` | Works on a raw ADT file. |
-| Firmware entry | **Not implemented.** The firmware does not run the analyzer. There is no automatic page on a descriptor miss, no confirmation prompt before booting an unknown device, and no menu or monitor entry. |
+| Firmware entry | Only in a first-light image (`OB_FIRSTLIGHT=1`, see [below](#first-light)). The default image does not run the analyzer: there is no automatic page on a descriptor miss, no confirmation prompt before booting an unknown device, and no menu or monitor entry. |
 | Getting the raw tree off an unknown Mac | Not built (see [Adding a device](add-a-device.md)). |
-| Real inputs | One: the tree of the [M5 series](../m5/hardware.md) machine. The other test trees are edits of it. |
+| Real inputs | Two: the tree of the [M5 series](../m5/hardware.md) machine, and the sanitised tree of the [M4 series](../m4/hardware.md) machine, rebuilt from macOS `ioreg` rather than taken from iBoot. The other test trees are edits of the M5 tree. |
 
 Analysis mode is not finished until a real tree from a different SoC has
 been analysed. Node layout, `reg` sizes and compatible naming on another
@@ -86,6 +86,31 @@ With a needed block missing, the last lines name it and the tool exits 1:
 R /arm-io/aic needed:aic
 needed blocks: MISSING aic
 ```
+
+## First light
+
+A build with `OB_FIRSTLIGHT=1` runs the analyzer in the firmware, for a Mac
+that has no debug link. Without the switch nothing of it is compiled and
+the image is byte-identical. A `RELEASE=1` build refuses the switch.
+
+- Every console line is also drawn as text into the framebuffer that iBoot
+  hands over, with the MMU off and no heap, as the early logo is
+  (`openboot/src/flcon_core.c`, host tested by `test_flcon`; `flcon.c`).
+  When the screen is full, the text goes on at the top, with one blank row
+  between the newest and the oldest line.
+- After `heapblock_init`, on a device whose descriptor is not tier
+  `supported`, the boot stops (`openboot/src/firstlight.c`). It prints the
+  exception level, whether it started under SPTM, the CPU ids and the GXF
+  bit, the derived layout, and the report above without its `R` rows. Then
+  it waits for the power button. Nothing that starts hardware has run: no
+  memory controller, MMU, interrupts, other cores, watchdog, USB, display
+  co-processor, SMC or storage. On a supported device it prints one line
+  and the boot goes on.
+
+The screen stays as it was when OpenBoot starts with the MMU already on
+(the SPTM path): the framebuffer address is then not a physical one.
+
+Not run on hardware yet.
 
 ## The draft descriptor
 
