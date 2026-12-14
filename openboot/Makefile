@@ -1695,6 +1695,22 @@ $(error USB_SS_DIRECT=1 is not allowed in a RELEASE image: it joins the default 
 endif
 DBG_CFG += USB_SS_DIRECT
 endif
+# OB_FIRSTLIGHT=1 (default 0; never RELEASE): first light on a Mac that is not a supported device, for bring-up without a debug link. Every console
+# line is also drawn as text into the framebuffer iBoot hands over (src/flcon.c, MMU off, no heap), and after heapblock_init the boot stops on a
+# device whose descriptor is not tier supported (src/firstlight.c): it prints the exception level, SPTM, GXF, the CPU ids, the layout and the device
+# analysis, then waits for the power button. Nothing after that point runs: no memory controller, MMU, interrupts, other cores, watchdog, USB,
+# display co-processor, SMC or storage. On a supported device the boot continues as before. 0: nothing is compiled, dbg_cfg is unchanged and the
+# image is byte-identical to a build without this switch.
+OB_FIRSTLIGHT ?= 0
+ifeq ($(filter $(OB_FIRSTLIGHT),0 1),)
+$(error OB_FIRSTLIGHT must be 0 or 1 (got $(OB_FIRSTLIGHT)))
+endif
+ifeq ($(OB_FIRSTLIGHT),1)
+ifeq ($(RELEASE),1)
+$(error OB_FIRSTLIGHT=1 is not allowed in a RELEASE image: it stops the boot of every device that is not supported)
+endif
+DBG_CFG += OB_FIRSTLIGHT
+endif
 OBJECTS := \
 	adt.o \
 	afk.o \
@@ -1722,6 +1738,7 @@ OBJECTS := \
 	$(if $(filter 1,$(CPUPERF_TSENS)),tsens_gts.o cpuperf_gts_host.o cpuperf_gts_hw.o $(if $(filter 1,$(HWPROBE)),,soc/t6050/tsens_t6050.o)) \
 	$(if $(filter 1,$(DBG_INLINE)),dbg/dbg_inline.o) \
 	dcp.o \
+	$(if $(filter 1,$(OB_FIRSTLIGHT)),flcon.o flcon_core.o firstlight.o devcomp.o devanalyze.o) \
 	$(if $(filter 1,$(DCP_PROBE)),dcp_probe.o) \
 	$(if $(filter 1,$(DCP_ZC)),dcp_zc.o dcp_zc_proto.o dcp_zc_dart.o) $(if $(filter 1,$(OB_DCP_FLIP)),dcp_flip_core.o) \
 	$(if $(or $(filter 1,$(GUEST_RESET_HOLD)),$(filter 1,$(NVME_MED)),$(filter 1,$(AGX_GUEST))),guest_reset.o) \

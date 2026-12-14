@@ -16,6 +16,10 @@
 #include "smp.h"
 #include "string.h"
 #include "types.h"
+#include "dbg/dbg_config.h" /* OB_FIRSTLIGHT comes from build/dbg_cfg.h */
+#ifdef OB_FIRSTLIGHT
+#include "flcon.h"
+#endif
 #include "uart.h"
 #include "utils.h"
 #include "xnuboot.h"
@@ -202,6 +206,9 @@ void _start_c(void *boot_args, void *base)
 
     /* First picture of the boot: black screen and the paw, from boot_args.video alone; before any ADT/UART/heap work. Skips itself with the MMU on. */
     early_logo_draw(&cur_boot_args);
+#ifdef OB_FIRSTLIGHT
+    flcon_hw_init(&cur_boot_args); /* first light: from here on every console line is also drawn as text on the screen */
+#endif
 
     sptm_boot_detect();
 

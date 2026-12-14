@@ -4,6 +4,10 @@
 /* Portions derived from m1n1, MIT, see openboot/LICENSE.MIT */
 
 #include "early_logo.h"
+#include "dbg/dbg_config.h" /* OB_FIRSTLIGHT comes from build/dbg_cfg.h */
+#ifdef OB_FIRSTLIGHT
+#include "firstlight.h"
+#endif
 #include "../build/build_cfg.h"
 #include "../build/build_tag.h"
 
@@ -146,6 +150,10 @@ void openboot_main(void)
     firmware_init();
 
     heapblock_init();
+
+#ifdef OB_FIRSTLIGHT
+    firstlight_gate(); /* first light: a Mac that is not a supported device reports and stops here, before any hardware starts */
+#endif
 
 #ifndef BRINGUP
     int node = adt_path_offset(adt, "/chosen/asmb");

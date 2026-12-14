@@ -8,6 +8,10 @@
 #include "lifeline.h"
 #include "memory.h"
 #include "string.h"
+#include "dbg/dbg_config.h" /* OB_FIRSTLIGHT comes from build/dbg_cfg.h */
+#ifdef OB_FIRSTLIGHT
+#include "flcon.h"
+#endif
 
 #ifdef DEBUG_IODEV
 #define dprintf printf
@@ -181,6 +185,9 @@ void iodev_console_write(const void *buf, size_t length)
     /* The DRAM carveout keeps a copy of every console line across reboots,
      * so a silent hang still leaves a log to read after a VDM reset. */
     lifeline_log_write(buf, length);
+#ifdef OB_FIRSTLIGHT
+    flcon_hw_write(buf, length); /* first light: the same text on the screen (boot CPU, MMU off; flcon.c) */
+#endif
 
     if (!do_lock && !is_boot_cpu()) {
         _iodev_console_write_helper(IODEV_UART, '*', buf, length);
