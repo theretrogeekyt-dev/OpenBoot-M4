@@ -41,6 +41,25 @@ pages = [
 ]
 
 [[section]]
+title = "Apple M4 series"
+pages = [
+  "m4/index.md",
+  "m4/status.md",
+  "m4/hardware.md",
+  "m4/boot.md",
+  "m4/platform.md",
+  "m4/cpu-power.md",
+  "m4/drivers/input.md",
+  "m4/drivers/storage.md",
+  "m4/drivers/usb-c.md",
+  "m4/drivers/wifi.md",
+  "m4/drivers/bluetooth.md",
+  "m4/drivers/gpu.md",
+  "m4/drivers/display.md",
+  "m4/devices/t8132-j713.md",
+]
+
+[[section]]
 title = "How it works"
 pages = [
   "architecture/overview.md",

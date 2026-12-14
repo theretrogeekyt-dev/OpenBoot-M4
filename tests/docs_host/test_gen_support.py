@@ -73,13 +73,13 @@ def test_t6051_claims_nothing_works():
 
 
 def test_family_without_descriptor_has_no_pages():
-    for fam in ("m1", "m2", "m3", "m4"):
+    for fam in ("m1", "m2", "m3"):
         with pytest.raises(ValueError):
             gen_support.family_page(ROOT, fam)
         with pytest.raises(ValueError):
             gen_support.family_index(ROOT, fam)
     pages = gen_support.generate_support(ROOT)
-    assert not [p for p in pages if p.startswith(("m1/", "m2/", "m3/", "m4/"))]
+    assert not [p for p in pages if p.startswith(("m1/", "m2/", "m3/"))]
 
 
 def test_hardware_index_lists_every_generation_and_names_the_empty_ones():
@@ -88,7 +88,9 @@ def test_hardware_index_lists_every_generation_and_names_the_empty_ones():
         assert t in page
     rows = [r for r in body_rows(page) if r.startswith("| M")]
     assert len(rows) == 5
-    assert all("no descriptor yet" in r for r in rows if r.startswith(("| M1", "| M2", "| M3", "| M4")))
+    assert all("no descriptor yet" in r for r in rows if r.startswith(("| M1", "| M2", "| M3")))
+    m4 = next(r for r in rows if r.startswith("| M4"))
+    assert "../m4/index.md" in m4 and "T8132 (experimental)" in m4
     m5 = next(r for r in rows if r.startswith("| M5"))
     assert "../m5/index.md" in m5 and "T6050 (supported)" in m5
 
@@ -186,13 +188,13 @@ def test_help_wanted_rows_are_unclaimed():
 def test_top_level_sections():
     nav = tomllib.loads((SRC / "nav.toml").read_text())
     assert [s["title"] for s in nav["section"]] == [
-        "Home", "Supported hardware", "Apple M5 series", "How it works", "Drivers", "For Users",
+        "Home", "Supported hardware", "Apple M5 series", "Apple M4 series", "How it works", "Drivers", "For Users",
         "For Developers", "Project"]
 
 
 def test_no_navigation_entry_for_a_generation_without_descriptor():
     nav = (SRC / "nav.toml").read_text()
-    for fam in ("m1/", "m2/", "m3/", "m4/"):
+    for fam in ("m1/", "m2/", "m3/"):
         assert f'"{fam}' not in nav
 
 

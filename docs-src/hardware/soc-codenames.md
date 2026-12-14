@@ -13,5 +13,6 @@ The name of a directory under `devices/` is the SoC identifier. The chip id is t
 |---|---|---|---|---|
 | T6050 | `0x6050` | M5 Pro | M5 Series | `devices/t6050/j716s.toml` |
 | T6051 | `0x6051` | unknown | M5 Series | `devices/t6051/j716s.toml` |
+| T8132 | `0x8132` | M4 | M4 Series | `devices/t8132/j713.toml` |
 
 - T6051: never seen on real hardware, so its marketing name is not known.

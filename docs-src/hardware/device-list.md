@@ -13,5 +13,6 @@ One row per descriptor file in `devices/`. The list is generated; a machine with
 |---|---|---|---|---|---|---|---|
 | MacBook Pro (M5 Pro) | Mac17,8 | J716s | `0x0c` | T6050 | `0x6050` | supported | [Mac17,8 (J716s)](../m5/devices/t6050-j716s.md) |
 | - | - | J716s | `0x0c` | T6051 | `0x6051` | experimental | [T6051 on J716s (unverified)](../m5/devices/t6051-j716s.md) |
+| MacBook Air (M4) | Mac16,12 | J713 | `0x2c` | T8132 | `0x8132` | experimental | [Mac16,12 (J713)](../m4/devices/t8132-j713.md) |
 
 The model id is the part of the descriptor name that reads `MacNN,N`. The board id is the number the firmware reads from the device tree and matches exactly (see [Device configuration](../devices/model.md)).

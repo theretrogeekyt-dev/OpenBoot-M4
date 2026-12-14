@@ -83,8 +83,10 @@ def test_quirks_page_names_every_quirk():
 
 def test_every_descriptor_has_a_nav_page():
     nav = (SRC / "nav.toml").read_text()
+    hw = tomllib.loads((SRC / "_notes" / "hardware.toml").read_text())
+    family = {soc: f["id"] for f in hw["family"] for soc in f["soc_dirs"]}
     for d in devgen.load_descriptors(str(DEVICES)):
-        assert f"m5/devices/{d['soc']}-{d['board']}.md" in nav
+        assert f"{family[d['soc']]}/devices/{d['soc']}-{d['board']}.md" in nav
 
 
 def test_device_docs_build_with_zero_gate_findings(tmp_path):

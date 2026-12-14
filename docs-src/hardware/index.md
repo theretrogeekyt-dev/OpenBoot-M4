@@ -16,7 +16,7 @@ OpenBoot is meant to support many Apple silicon devices. Support is added by [de
 | M1 Series | no descriptor yet | - |
 | M2 Series | no descriptor yet | - |
 | M3 Series | no descriptor yet | - |
-| M4 Series | no descriptor yet | - |
+| M4 Series | T8132 (experimental) | [M4 Series](../m4/index.md) |
 | M5 Series | T6050 (supported), T6051 (experimental) | [M5 Series](../m5/index.md) |
 
 The machines are in the [Device List](device-list.md), the identifiers in the [SoC Codenames](soc-codenames.md), the words used for each block in the [Status words](status-words.md). To add a generation, see [Adding a generation](../developers/add-a-generation.md).

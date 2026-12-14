@@ -77,4 +77,5 @@ The hardware reality of this stream, per generation:
 
 | Generation | Page |
 |---|---|
+| M4 Series | [M4 Series](../m4/drivers/gpu.md) |
 | M5 Series | [M5 Series](../m5/drivers/gpu.md) |

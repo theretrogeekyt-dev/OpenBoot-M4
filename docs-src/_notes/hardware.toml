@@ -21,7 +21,7 @@ soc_dirs = []
 [[family]]
 id = "m4"
 title = "M4 Series"
-soc_dirs = []
+soc_dirs = ["t8132"]
 
 [[family]]
 id = "m5"
@@ -40,6 +40,11 @@ adt_fixture = "devices/t6050/j716s/adt.bin"
 id = "t6051"
 marketing = "unknown"
 
+[[soc]]
+id = "t8132"
+marketing = "M4"
+adt_fixture = "devices/t8132/j713/adt.bin"
+
 # Marketing name of the product a descriptor belongs to. The model id (MacNN,N) is parsed from the
 # descriptor name when it has one; the board product (Jnnn) is the descriptor file name.
 [[device]]
@@ -49,3 +54,7 @@ marketing = "MacBook Pro (M5 Pro)"
 [[device]]
 key = "t6051/j716s"
 marketing = "unknown"
+
+[[device]]
+key = "t8132/j713"
+marketing = "MacBook Air (M4)"
