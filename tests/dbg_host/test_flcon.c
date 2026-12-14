@@ -225,13 +225,20 @@ TEST(off_draws_nothing)
     free(copy);
 }
 
-TEST(real_console_font_has_the_layout_assumed)
+static void font_size_is(const char *path, long size)
 {
-    FILE *f = fopen("../../openboot/font/font.bin", "rb");
+    FILE *f = fopen(path, "rb");
     CHECK(f != NULL);
     if (!f)
         return;
     fseek(f, 0, SEEK_END);
-    CHECK_EQ(ftell(f), FLCON_GLYPHS * 8 * 16);
+    CHECK_EQ(ftell(f), size);
     fclose(f);
+}
+
+/* flcon.c draws with these two fonts: 8x16, and 16x32 on a Retina panel (the choice of fb.c) */
+TEST(real_console_fonts_have_the_layout_assumed)
+{
+    font_size_is("../../openboot/font/font.bin", FLCON_GLYPHS * 8 * 16);
+    font_size_is("../../openboot/font/font_retina.bin", FLCON_GLYPHS * 16 * 32);
 }
