@@ -1,0 +1,11 @@
+# Mac16,12 (J713), M4. T8132. Unverified: no OpenBoot run on this machine. Made from a sanitised ADT rebuilt from macOS ioreg (IODeviceTree plane),
+# not a raw iBoot dump. No [layout], [cpu] or [quirks]: the live-ADT derivation gives the layout, and no workaround was shown to be needed.
+[device]
+name = "Mac16,12 (J713)"
+soc = "t8132"
+tier = "experimental"
+chip_ids = [0x8132]
+board_ids = [0x2c]
+
+[quirks]
+names = []
